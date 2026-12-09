@@ -9,3 +9,5 @@ HTML/CSS/JavaScript عادي بلا أدوات بناء. يعمل على GitHub 
 - `s/` الشاشات (ملف لكل شاشة)
 - `catalog.json` فهرس الشاشات والأوصاف
 - `sw.js` و `manifest.webmanifest` للتثبيت والعمل دون اتصال
+
+النشر: https://wejdan0404.github.io/siraj/
