@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طلب جديد</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div id="sj-root" style="display:contents"></div>
+<template id="sj-tpl"><div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top"><a class="sj-back" href="P-Services.html" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 5l7 7-7 7"/></svg></a></div><main class="sj-main"><div class="sj-heading"><h1 class="large-title">طلب جديد</h1></div><div class="sj-seg" role="tablist"><button role="tab" aria-selected="{{ sel_0_0 }}" onClick="{{ pick_0_0 }}">أغراض</button><button role="tab" aria-selected="{{ sel_0_1 }}" onClick="{{ pick_0_1 }}">مساعدة</button><button role="tab" aria-selected="{{ sel_0_2 }}" onClick="{{ pick_0_2 }}">سكن</button></div><label class="sj-field"><span class="sj-field-label">ما الذي تحتاجه؟</span><input class="sj-input is-focus" value="ماء بارد للخيمة ٢"></label><label class="sj-field"><span class="sj-field-label">الموقع</span><input class="sj-input" value="مخيم أ، خيمة ٢"></label><div class="sj-actions"><a class="sj-btn sj-btn--block" href="P-RequestDone.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20.500 3.500L10 14M20.500 3.500l-6.500 17-4-7-7-4z"/></svg>أرسل الطلب</a></div></main></div></template>
+<script>
+(function(){
+  function DCLogic(p){this.props=p||{};this.state={}}
+  DCLogic.prototype.setState=function(p){Object.assign(this.state,p);render()};
+  window.DCLogic=DCLogic;
+  class Component extends DCLogic {
+constructor(p){ super(p); this.state={"g0": 0}; }
+renderVals() { const s=this.state; return {sel_0_0:s.g0===0?"true":"false",pick_0_0:()=>this.setState({g0:0}),sel_0_1:s.g0===1?"true":"false",pick_0_1:()=>this.setState({g0:1}),sel_0_2:s.g0===2?"true":"false",pick_0_2:()=>this.setState({g0:2})}; }
+}
+  var inst=new Component({});
+  var tpl=document.getElementById('sj-tpl');
+  var root=document.getElementById('sj-root');
+  function lit(s){var m=/^\{\{\s*([\w$.]+)\s*\}\}$/.exec(s);return m?m[1]:null}
+  function val(name,vals){if(name==='true')return true;if(name==='false')return false;return vals[name]}
+  function render(){
+    var vals=inst.renderVals();
+    var frag=tpl.content.cloneNode(true);
+    var holder=document.createElement('div');holder.style.display='contents';holder.appendChild(frag);
+    // sc-if
+    var ifs=holder.querySelectorAll('sc-if');
+    for(var i=ifs.length-1;i>=0;i--){
+      var el=ifs[i];var n=lit(el.getAttribute('value')||'');var ok=n?val(n,vals):true;
+      if(ok){while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el)}
+      el.parentNode.removeChild(el);
+    }
+    // attributes
+    holder.querySelectorAll('*').forEach(function(el){
+      Array.prototype.slice.call(el.attributes).forEach(function(at){
+        var n=lit(at.value);if(n===null)return;var v=val(n,vals);
+        if(typeof v==='function'){
+          if(/^on/i.test(at.name)){el.removeAttribute(at.name);el.addEventListener(at.name.slice(2).toLowerCase(),v)}
+          else el.removeAttribute(at.name);
+        } else if(v===true||v==='true'){ if(at.name.indexOf('aria-')===0||at.name==='value')el.setAttribute(at.name,'true');else el.setAttribute(at.name,'') }
+        else if(v===false||v==='false'||v==null){ if(at.name.indexOf('aria-')===0)el.setAttribute(at.name,'false');else el.removeAttribute(at.name) }
+        else el.setAttribute(at.name,String(v));
+      });
+    });
+    root.textContent='';root.appendChild(holder);
+  }
+  render();
+})();
+</script>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>

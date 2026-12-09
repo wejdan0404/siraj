@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>العد التنازلي</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top"><a class="sj-back" href="P-Journey.html" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 5l7 7-7 7"/></svg></a></div><main class="sj-main"><div><div class="sj-stat-head"><span class="sj-ic sj-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4.500" y="3.500" width="15" height="14" rx="3.500"/><path d="M4.500 11h15M7.500 17.500v2.500M16.500 17.500v2.500M8 14.200h.01M16 14.200h.01"/></svg></span><h1 class="sj-stat-label">حتى الانطلاق</h1></div><div class="sj-stat-value">١٩ دقيقة</div><div class="sj-stat-sub">١٤:٣٠، حافلة ٧</div></div><div class="sj-list"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4.500" y="3.500" width="15" height="14" rx="3.500"/><path d="M4.500 11h15M7.500 17.500v2.500M16.500 17.500v2.500M8 14.200h.01M16 14.200h.01"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">نقطة الصعود</span><span class="sj-lr-value">البوابة الشمالية</span></div></div><a class="sj-lr-link" href="P-ReadyCheck.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic sj-ic--warn" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">جاهزيتك</span><span class="sj-lr-value">لم تُؤكد بعد</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></div><div class="sj-actions"><a class="sj-btn sj-btn--block" href="P-ReadyCheck.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>أكّد جاهزيتك</a></div></main></div>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>

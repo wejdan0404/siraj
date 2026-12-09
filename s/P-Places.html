@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أماكني</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top"><a class="sj-back" href="P-Map.html" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 5l7 7-7 7"/></svg></a></div><main class="sj-main"><div class="sj-heading"><h1 class="large-title">أماكني</h1></div><div class="sj-list"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2.500 20L12 4l9.500 16z"/><path d="M9.800 20c0-2.200.9-3.600 2.200-3.600s2.200 1.400 2.200 3.600"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">محفوظ</span><span class="sj-lr-value">خيمتي، مخيم أ</span></div></div><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="2.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">محفوظ</span><span class="sj-lr-value">دورات المياه القريبة</span></div></div><div class="sj-lr sj-lr--ic"><span class="sj-ic sj-ic--safe" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">آخر إشارة</span><span class="sj-lr-value">وصلت إلى نقطة الالتقاء، قبل ساعة</span></div></div></div><div class="sj-actions"><a class="sj-btn sj-btn--block sj-btn--secondary" href="P-PlaceSaved.html">احفظ مكاني الحالي</a></div></main></div>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الإشعارات</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top"><a class="sj-back" href="P-Home.html" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 5l7 7-7 7"/></svg></a></div><main class="sj-main"><div class="sj-heading"><h1 class="large-title">الإشعارات</h1><p class="subheadline sj-sub">٣ جديدة</p></div><div class="sj-list"><a class="sj-lr-link" href="P-RollCall.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18.500 9.500c1 .8 1.500 1.700 1.500 2.500s-.5 1.700-1.500 2.500M7 14l1 5.500h3L10 15"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">١٤:٠٩، جديد</span><span class="sj-lr-value">نداء الحضور من أحمد الزهراني</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a><a class="sj-lr-link" href="P-Changes.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic sj-ic--warn" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="4.500" y="3.500" width="15" height="14" rx="3.500"/><path d="M4.500 11h15M7.500 17.500v2.500M16.500 17.500v2.500M8 14.200h.01M16 14.200h.01"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">١٤:٠٨، جديد</span><span class="sj-lr-value">تغيّر موعد الانطلاق إلى ١٤:٣٠</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a><a class="sj-lr-link" href="P-Pickups.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic sj-ic--safe" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 3v6a2 2 0 0 0 4 0V3M8 3v18M17.500 21V3c-2.500 1.500-3.500 4.500-3.500 7.500h3.500"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">١٣:١٥، جديد</span><span class="sj-lr-value">الغداء جاهز في الخيمة</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 3v6a2 2 0 0 0 4 0V3M8 3v18M17.500 21V3c-2.500 1.500-3.500 4.500-3.500 7.500h3.500"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">٠٦:٣٠</span><span class="sj-lr-value">اكتمل الإفطار</span></div></div></div></main></div>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>

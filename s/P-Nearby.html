@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>القريب</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div id="sj-root" style="display:contents"></div>
+<template id="sj-tpl"><div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top"><a class="sj-back" href="P-Map.html" aria-label="رجوع"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 5l7 7-7 7"/></svg></a></div><main class="sj-main"><div class="sj-heading"><h1 class="large-title">القريب</h1></div><div class="sj-seg" role="tablist"><button role="tab" aria-selected="{{ sel_0_0 }}" onClick="{{ pick_0_0 }}">الكل</button><button role="tab" aria-selected="{{ sel_0_1 }}" onClick="{{ pick_0_1 }}">ماء</button><button role="tab" aria-selected="{{ sel_0_2 }}" onClick="{{ pick_0_2 }}">دورات</button><button role="tab" aria-selected="{{ sel_0_3 }}" onClick="{{ pick_0_3 }}">طبي</button><button role="tab" aria-selected="{{ sel_0_4 }}" onClick="{{ pick_0_4 }}">مصلى</button></div><div class="sj-list"><sc-if value="{{ show_water }}" hint-placeholder-val="{{ true }}"><a class="sj-lr-link" href="P-FacWater.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3.500c3 4 6 7 6 10.500a6 6 0 0 1-12 0c0-3.500 3-6.500 6-10.500z"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">نقطة ماء</span><span class="sj-lr-value">٨٠ م</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></sc-if><sc-if value="{{ show_wc }}" hint-placeholder-val="{{ true }}"><a class="sj-lr-link" href="P-FacWc.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="5" y="3" width="14" height="18" rx="4"/><circle cx="12" cy="8.500" r="1.700"/><path d="M12 11.300v5M9.500 13.500h5"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">دورات مياه</span><span class="sj-lr-value">١٢٠ م</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></sc-if><sc-if value="{{ show_med }}" hint-placeholder-val="{{ true }}"><a class="sj-lr-link" href="P-FacMedical.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">نقطة طبية</span><span class="sj-lr-value">٢٥٠ م</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></sc-if><sc-if value="{{ show_pray }}" hint-placeholder-val="{{ true }}"><a class="sj-lr-link" href="P-FacPrayer.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2.500v2.500M6.500 20v-6.500a5.500 5.500 0 0 1 11 0V20M3.500 20h17M9.500 20v-3.500a2.500 2.500 0 0 1 5 0V20"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">مصلى</span><span class="sj-lr-value">٣٠٠ م</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></sc-if><sc-if value="{{ show_all }}" hint-placeholder-val="{{ true }}"><a class="sj-lr-link" href="P-Compass.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 11.200h6"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">اتجاه القبلة</span><span class="sj-lr-value">٢٧٨°، نحو الغرب</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></sc-if><sc-if value="{{ show_all }}" hint-placeholder-val="{{ true }}"><a class="sj-lr-link" href="P-Places.html"><div class="sj-lr sj-lr--ic"><span class="sj-ic sj-ic--neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div class="sj-lr-text"><span class="sj-lr-label">أماكني</span><span class="sj-lr-value">خيمتي ومواقع محفوظة</span></div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sj-chev"><path d="M9 5l7 7-7 7"/></svg></div></a></sc-if></div></main></div></template>
+<script>
+(function(){
+  function DCLogic(p){this.props=p||{};this.state={}}
+  DCLogic.prototype.setState=function(p){Object.assign(this.state,p);render()};
+  window.DCLogic=DCLogic;
+  class Component extends DCLogic {
+constructor(p){ super(p); this.state={"g0": 0}; }
+renderVals() { const s=this.state; return {sel_0_0:s.g0===0?"true":"false",pick_0_0:()=>this.setState({g0:0}),sel_0_1:s.g0===1?"true":"false",pick_0_1:()=>this.setState({g0:1}),sel_0_2:s.g0===2?"true":"false",pick_0_2:()=>this.setState({g0:2}),sel_0_3:s.g0===3?"true":"false",pick_0_3:()=>this.setState({g0:3}),sel_0_4:s.g0===4?"true":"false",pick_0_4:()=>this.setState({g0:4}),show_all:s.g0===0,show_water:s.g0===0||s.g0===1,show_wc:s.g0===0||s.g0===2,show_med:s.g0===0||s.g0===3,show_pray:s.g0===0||s.g0===4}; }
+}
+  var inst=new Component({});
+  var tpl=document.getElementById('sj-tpl');
+  var root=document.getElementById('sj-root');
+  function lit(s){var m=/^\{\{\s*([\w$.]+)\s*\}\}$/.exec(s);return m?m[1]:null}
+  function val(name,vals){if(name==='true')return true;if(name==='false')return false;return vals[name]}
+  function render(){
+    var vals=inst.renderVals();
+    var frag=tpl.content.cloneNode(true);
+    var holder=document.createElement('div');holder.style.display='contents';holder.appendChild(frag);
+    // sc-if
+    var ifs=holder.querySelectorAll('sc-if');
+    for(var i=ifs.length-1;i>=0;i--){
+      var el=ifs[i];var n=lit(el.getAttribute('value')||'');var ok=n?val(n,vals):true;
+      if(ok){while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el)}
+      el.parentNode.removeChild(el);
+    }
+    // attributes
+    holder.querySelectorAll('*').forEach(function(el){
+      Array.prototype.slice.call(el.attributes).forEach(function(at){
+        var n=lit(at.value);if(n===null)return;var v=val(n,vals);
+        if(typeof v==='function'){
+          if(/^on/i.test(at.name)){el.removeAttribute(at.name);el.addEventListener(at.name.slice(2).toLowerCase(),v)}
+          else el.removeAttribute(at.name);
+        } else if(v===true||v==='true'){ if(at.name.indexOf('aria-')===0||at.name==='value')el.setAttribute(at.name,'true');else el.setAttribute(at.name,'') }
+        else if(v===false||v==='false'||v==null){ if(at.name.indexOf('aria-')===0)el.setAttribute(at.name,'false');else el.removeAttribute(at.name) }
+        else el.setAttribute(at.name,String(v));
+      });
+    });
+    root.textContent='';root.appendChild(holder);
+  }
+  render();
+})();
+</script>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>

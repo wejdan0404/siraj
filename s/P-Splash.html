@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سِراج</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+<style>
+@keyframes sp-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sp-hint{0%,100%{opacity:.35}50%{opacity:.9}}
+.sj-lr-link img{animation:sp-in 1s cubic-bezier(.2,.8,.2,1) both}
+.sj-lr-link .sj-display{animation:sp-in 1s .18s cubic-bezier(.2,.8,.2,1) both}
+.sj-lr-link .sj-sub{animation:sp-in 1s .34s cubic-bezier(.2,.8,.2,1) both}
+.sp-hint{align-self:center;margin:0 0 8px;font:600 13px/1.4 var(--font-sans);color:var(--text-secondary);animation:sp-hint 2.4s 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sj-lr-link img,.sj-lr-link .sj-display,.sj-lr-link .sj-sub,.sp-hint{animation:none}}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top sj-screen-top--flat"></div><main class="sj-main"><div class="sj-spacer"></div><a class="sj-lr-link" href="P-LangFirst.html" aria-label="ابدأ" style="display:flex;flex-direction:column;align-items:center;text-align:center"><div class="sj-center sj-mark-wrap"><img class="sj-logo sj-logo--lg" src="../a/logo.png" alt="شعار سِراج"></div><div style="text-align:center"><h1 class="sj-display">سِراج</h1><p class="subheadline sj-sub">رفيقك في الحج والعمرة</p></div></a><div class="sj-spacer"></div><p class="sp-hint">المس للبدء</p></main></div>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>

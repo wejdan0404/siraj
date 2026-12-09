@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سِراج، رفيقك في الحج والعمرة</title>
+<meta name="description" content="نموذج تفاعلي لتطبيق سِراج الذي يرافق الحاج وقائد المجموعة أثناء الرحلة. جرّب ١٨٧ شاشة بالنقر عليها.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171e27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="سِراج، أعلى الصفحة">
+    <img src="a/logo.png" alt="" width="36" height="36">
+    <span>سِراج</span>
+  </a>
+  <nav aria-label="أقسام الصفحة">
+    <a href="#try">جرّب التطبيق</a>
+    <a href="#screens">كل الشاشات</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="try" aria-labelledby="h-title">
+    <div class="hero-text">
+      <p class="eyebrow">نموذج تفاعلي لتطبيق جوال</p>
+      <h1 id="h-title">سِراج</h1>
+      <p class="tag">رفيقك في الحج والعمرة</p>
+      <p class="desc">يرافق التطبيق الحاج والمعتمر وقائد المجموعة أثناء الرحلة. يتبع كل حاج حملة ومجموعة، ويصله من قائده ومن مكتب الخدمات ما يحتاجه في يومه: الموعد ونقطة الالتقاء والحافلة والسكن، والنداءات والتنبيهات، وأقرب المرافق، وزر الاستغاثة.</p>
+
+      <ul class="facts" aria-label="حجم النموذج">
+        <li><b id="n-total">١٨٧</b><span>شاشة</span></li>
+        <li><b>٣</b><span>مسارات: الحاج، والقائد، والضيف</span></li>
+      </ul>
+
+      <div class="panel" id="panel">
+        <div class="seg" role="group" aria-label="اختر المسار">
+          <button type="button" data-role="pilgrim" aria-pressed="true">الحاج</button>
+          <button type="button" data-role="leader" aria-pressed="false">القائد</button>
+          <button type="button" data-role="guest" aria-pressed="false">الضيف</button>
+        </div>
+
+        <div class="now" aria-live="polite" aria-atomic="true">
+          <div class="now-head">
+            <h2 id="now-title">سِراج</h2>
+            <code id="now-code" dir="ltr">P-Splash</code>
+          </div>
+          <p id="now-desc"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btn-back" class="btn" disabled>رجوع</button>
+          <button type="button" id="btn-restart" class="btn">من البداية</button>
+          <label class="jump">
+            <span class="vh">اذهب إلى شاشة</span>
+            <select id="jump"></select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="phone-box" id="phone-box">
+        <div class="phone" id="phone">
+          <div class="screen">
+            <iframe id="frame" title="معاينة تفاعلية لشاشة من سِراج" src="about:blank"></iframe>
+          </div>
+        </div>
+      </div>
+      <p class="hint">المس الأزرار داخل الشاشة كما تفعل على جوالك.</p>
+    </div>
+  </section>
+
+  <section class="screens" id="screens" aria-labelledby="h-screens">
+    <div class="wrap">
+      <h2 id="h-screens">كل الشاشات</h2>
+      <p class="sub">اضغط على أي شاشة لتُفتح في النموذج أعلاه وتكمل منها.</p>
+      <div class="seg seg--lg" role="group" aria-label="مسارات الشاشات" id="gal-tabs">
+        <button type="button" data-role="pilgrim" aria-pressed="true">الحاج</button>
+        <button type="button" data-role="leader" aria-pressed="false">القائد</button>
+        <button type="button" data-role="guest" aria-pressed="false">الضيف</button>
+      </div>
+      <div id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="h-about">
+    <div class="wrap">
+      <h2 id="h-about">عن المشروع</h2>
+      <div class="roles" id="roles">
+        <article>
+          <h3>الحاج</h3>
+          <p>يتابع رحلته ومجموعته، ويؤكد جاهزيته ويرد على النداءات، ويطلب الخدمات، ويرسل الاستغاثة.</p>
+        </article>
+        <article>
+          <h3>قائد المجموعة</h3>
+          <p>يتابع حجاج مجموعته وحالتهم، ويرسل النداءات والإعلانات، ويستلم الاستغاثات والبلاغات، ويقترح تغيير الموعد.</p>
+        </article>
+        <article>
+          <h3>الضيف</h3>
+          <p>من لا يملك حسابًا: يتصفح المرافق القريبة والقبلة ومواقيت الصلاة وأرقام الطوارئ.</p>
+        </article>
+      </div>
+      <p class="note">هذا نموذج تفاعلي للتصميم وليس تطبيقًا منشورًا. كل الأسماء والأرقام والأوقات في الشاشات أمثلة توضيحية، وليست بيانات حملة حقيقية.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>سِراج، رفيقك في الحج والعمرة</span>
+    <span>من أعمال وجدان</span>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

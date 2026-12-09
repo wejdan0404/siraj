@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بوابة العضوية</title>
+<link rel="stylesheet" href="../a/tokens.css">
+<link rel="stylesheet" href="../a/bundle.css">
+
+<style>
+
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sj{text-wrap:pretty}
+</style>
+
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div class="sj sj-screen" style="width:390px;height:844px;background:var(--bg-grouped)"><div class="sj-screen-top sj-screen-top--flat"></div><main class="sj-main"><div class="sj-center"><img class="sj-logo" src="../a/logo.png" alt="شعار سِراج"></div><div class="sj-heading"><h1 class="large-title">مرحبًا بك</h1><p class="subheadline sj-sub">تصفّح المرافق القريبة بلا حساب</p></div><div class="sj-quick"><a class="sj-qa" href="G-Nearby.html"><span class="sj-ic sj-ic--lg"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3.500c3 4 6 7 6 10.500a6 6 0 0 1-12 0c0-3.500 3-6.500 6-10.500z"/></svg></span><span>ماء</span></a><a class="sj-qa" href="G-Nearby.html"><span class="sj-ic sj-ic--lg sj-ic--neutral"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="5" y="3" width="14" height="18" rx="4"/><circle cx="12" cy="8.500" r="1.700"/><path d="M12 11.300v5M9.500 13.500h5"/></svg></span><span>دورات مياه</span></a><a class="sj-qa" href="G-Nearby.html"><span class="sj-ic sj-ic--lg sj-ic--danger"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span>نقطة طبية</span></a><a class="sj-qa" href="G-Nearby.html"><span class="sj-ic sj-ic--lg sj-ic--safe"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 2.500v2.500M6.500 20v-6.500a5.500 5.500 0 0 1 11 0V20M3.500 20h17M9.500 20v-3.500a2.500 2.500 0 0 1 5 0V20"/></svg></span><span>مصلى</span></a></div></main><div class="sj-scrim sj-scrim--sheet"><div class="sj-sheet"><div class="sj-sheet-grab"></div><h3>مجموعتي ورحلتي، لأعضاء الحملة</h3><p>سجّل الدخول أو انضم برمز حملتك لتتابع مجموعتك ورحلتك.</p><a class="sj-btn sj-btn--block" href="P-Login.html">سجّل الدخول</a><a class="sj-btn sj-btn--ghost sj-btn--block" href="G-Home.html">ليس الآن</a></div></div></div>
+<script>
+(function(){
+  var re=/^([A-Za-z]-[A-Za-z0-9]+)\.html$/;
+  function toast(msg){
+    var t=document.getElementById('sj-toast');
+    if(!t){t=document.createElement('div');t.id='sj-toast';
+      t.setAttribute('role','status');
+      t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:86%;padding:8px 14px;border-radius:14px;background:rgba(23,30,39,.92);color:#f6f2e9;font:600 12px/1.5 var(--font-sans,system-ui);text-align:center;z-index:9999;pointer-events:none;transition:opacity .2s';
+      document.body.appendChild(t)}
+    t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},1800)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0){e.preventDefault();toast('نموذج تجريبي: لا يتصل بأي رقم');return}
+    var m=re.exec(h);if(!m)return;
+    if(window.parent&&window.parent!==window){e.preventDefault();window.parent.postMessage({sj:'go',to:m[1]},'*')}
+  },true);
+})();
+</script>
+</body>
+</html>
