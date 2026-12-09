@@ -109,11 +109,16 @@ h1{font:700 clamp(54px,8vw,92px)/1.05 var(--font);margin-top:8px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .seg button:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.7)}
 .seg--lg button{padding:10px 26px;font-size:16px}
-.now{margin-top:16px;min-height:112px}
+.now{margin-top:16px}
 .now-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .now h2{font:700 21px/1.4 var(--font)}
 .now code{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue-800);background:var(--mist);padding:6px 9px;border-radius:8px;white-space:nowrap}
-.now p{margin-top:6px;font-size:15px;line-height:1.85;color:var(--muted)}
+.now-desc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.dlead{font-size:16px;line-height:1.8;color:var(--ink,#171e27);font-weight:500}
+.dpts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dpts li{position:relative;padding-inline-start:20px;font-size:15px;line-height:1.85;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.dpts li::before{content:"";position:absolute;inset-inline-start:2px;top:.8em;width:7px;height:7px;border-radius:50%;background:#3a7d68}
+.dpts li span{display:block}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn,.jump select{min-height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--white);font-weight:600;font-size:15px;cursor:pointer}
 .btn:hover:not(:disabled),.jump select:hover{border-color:var(--blue-600)}
