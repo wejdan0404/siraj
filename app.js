@@ -16,9 +16,9 @@
   /* ---------- fit the phone to the available space ---------- */
   function fit() {
     var availW = Math.min(stageEl.clientWidth || window.innerWidth, window.innerWidth - 24);
-    var availH = window.innerHeight - 150;
+    var availH = window.innerHeight - 190;
     var s = Math.min(1, availW / 414, Math.max(0.5, availH / 868));
-    if (window.innerWidth <= 980) s = Math.min(1, (window.innerWidth - 32) / 414);
+    if (window.innerWidth <= 980) s = Math.min(1, (window.innerWidth - 32) / 414, Math.max(0.6, (window.innerHeight - 130) / 868));
     document.documentElement.style.setProperty('--s', s.toFixed(3));
   }
 
