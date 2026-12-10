@@ -23,39 +23,14 @@
   }
 
 
-  /* ---------- readable description: lead sentence + short points ---------- */
-  function splitTop(str, seps) {
-    var out = [], depth = 0, cur = '';
-    for (var i = 0; i < str.length; i++) {
-      var ch = str.charAt(i);
-      if (ch === '(' || ch === '«') depth++;
-      else if ((ch === ')' || ch === '»') && depth > 0) depth--;
-      cur += ch;
-      if (depth === 0 && seps.indexOf(ch) !== -1 && /\s/.test(str.charAt(i + 1) || ' ')) { out.push(cur.trim()); cur = ''; }
-    }
-    if (cur.trim()) out.push(cur.trim());
-    return out;
-  }
-  function renderDesc(box, text) {
+  /* ---------- simple description: one lead sentence + short points ---------- */
+  function renderDesc(box, sc) {
     box.textContent = '';
-    var sents = splitTop(text, '.!؟');
-    if (!sents.length) return;
-    var lead = document.createElement('p'); lead.className = 'dlead'; lead.textContent = sents[0];
+    var lead = document.createElement('p'); lead.className = 'dlead'; lead.textContent = sc.l;
     box.appendChild(lead);
-    if (sents.length === 1) return;
+    if (!sc.p || !sc.p.length) return;
     var ul = document.createElement('ul'); ul.className = 'dpts';
-    sents.slice(1).forEach(function (sn) {
-      var li = document.createElement('li');
-      var parts = sn.length > 130 ? splitTop(sn, '،') : [sn];
-      /* merge tiny fragments into the previous line so no line is a stub */
-      var lines = [];
-      parts.forEach(function (pt) {
-        if (lines.length && (pt.length < 22 || lines[lines.length - 1].length < 22)) lines[lines.length - 1] += ' ' + pt;
-        else lines.push(pt);
-      });
-      lines.forEach(function (ln) { var sp = document.createElement('span'); sp.textContent = ln; li.appendChild(sp); });
-      ul.appendChild(li);
-    });
+    sc.p.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
     box.appendChild(ul);
   }
 
@@ -104,7 +79,7 @@
     var sc = cat.screens[code];
     els.title.textContent = sc.t;
     els.code.textContent = code;
-    renderDesc(els.desc, sc.d);
+    renderDesc(els.desc, sc);
     var lv = document.getElementById('now-live'); if (lv) lv.textContent = sc.t;
     els.back.disabled = state.stack.length === 0;
     els.jump.value = '';
